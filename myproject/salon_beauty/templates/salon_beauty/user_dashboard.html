@@ -1,0 +1,158 @@
+{% extends 'salon_beauty/base.html' %}
+
+{% block content %}
+<style>
+    /* เพิ่ม style สำหรับ dashboard */
+    .dashboard-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 2rem;
+        background-color: #f8f9fa;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        width: 100%;
+        max-width: 800px;
+        margin: 2rem auto;
+    }
+    .user-info, .store-details, .customer-list, .service-list {
+        width: 100%;
+        margin-bottom: 2rem;
+        padding: 1.5rem;
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        background-color: #ffffff;
+    }
+    .user-info h3, .store-details h3, .customer-list h3, .service-list h3 {
+        color: #e91e63;
+        border-bottom: 2px solid #e91e63;
+        padding-bottom: 0.5rem;
+        margin-bottom: 1rem;
+    }
+    .store-pending {
+        color: #ff9800;
+        font-weight: bold;
+    }
+    .qr-code-section {
+        text-align: center;
+        margin-top: 1rem;
+    }
+    .qr-code-section img {
+        margin: 1rem 0;
+        border: 5px solid #e91e63;
+        border-radius: 8px;
+    }
+    .customer-list ul, .service-list ul {
+        list-style-type: none;
+        padding: 0;
+    }
+    .customer-list li, .service-list li {
+        border-bottom: 1px solid #e9ecef;
+        padding: 0.75rem 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .customer-list li:last-child, .service-list li:last-child {
+        border-bottom: none;
+    }
+    .service-add-button {
+        display: inline-block;
+        margin-top: 1rem;
+        padding: 0.75rem 1.5rem;
+        background-color: #007bff;
+        color: #fff;
+        text-decoration: none;
+        border-radius: 5px;
+        transition: background-color 0.3s ease;
+    }
+    .service-add-button:hover {
+        background-color: #0056b3;
+    }
+</style>
+
+<div class="dashboard-container">
+    <h2>แดชบอร์ดผู้ใช้งาน</h2>
+
+    <div class="user-info">
+        <h3>ข้อมูลส่วนตัว</h3>
+        <p>ยินดีต้อนรับ, {{ user.username }}!</p>
+        <p>อีเมล: {{ user.email }}</p>
+        {% if user.last_login %}
+            <p>เข้าสู่ระบบล่าสุด: {{ user.last_login }}</p>
+        {% endif %}
+    </div>
+
+    {% if is_store %}
+        <div class="store-details">
+            <h3>ข้อมูลร้านค้าของคุณ</h3>
+            {% if is_approved %}
+                <p><strong>ชื่อร้านค้า:</strong> {{ store_profile.store_name }}</p>
+                <p><strong>ที่อยู่:</strong> {{ store_profile.store_address }}</p>
+                <p><strong>เบอร์โทรศัพท์:</strong> {{ store_profile.store_phone }}</p>
+                <p><strong>อีเมลร้านค้า:</strong> {{ store_profile.store_email }}</p>
+
+                <div class="qr-code-section">
+                    <h4>ระบบลงทะเบียนลูกค้า</h4>
+                    <p>ให้ลูกค้าสแกน QR Code นี้เพื่อกรอกข้อมูล</p>
+                    {% if qr_code_image %}
+                        <img src="data:image/png;base64,{{ qr_code_image }}" alt="QR Code" width="200" height="200">
+                        <p>หรือใช้ URL นี้: <a href="{{ customer_form_url }}">{{ customer_form_url }}</a></p>
+                    {% endif %}
+                </div>
+            {% else %}
+                <p class="store-pending">สถานะ: รอการอนุมัติจากผู้ดูแลระบบ</p>
+            {% endif %}
+        </div>
+        
+        {% if is_approved %}
+        <div class="service-list">
+            <h3>รายการบริการ</h3>
+            {% if services %}
+                <ul>
+                {% for service in services %}
+                    <li>
+                        <span><strong>{{ service.service_name }}</strong> - ฿{{ service.price }}</span>
+                        <span>{{ service.description }}</span>
+                    </li>
+                {% endfor %}
+                </ul>
+            {% else %}
+                <p>ยังไม่มีบริการในร้านของคุณ</p>
+            {% endif %}
+            <a href="{% url 'add_service' %}" class="service-add-button">เพิ่มบริการใหม่</a>
+        </div>
+        {% endif %}
+
+        {% if is_approved %}
+        <div class="customer-list">
+            <h3>ข้อมูลลูกค้าที่ลงทะเบียน</h3>
+            {% if customers %}
+                <ul>
+                {% for customer in customers %}
+                    <li>
+                        <span><strong>{{ customer.customer_name }}</strong> ({{ customer.customer_phone }})</span>
+                        <div>
+                            <a href="{% url 'create_sale' customer.id %}" class="btn btn-primary">ทำรายการ</a>
+                            <a href="{% url 'customer_history' customer.id %}" class="btn btn-secondary">ดูประวัติ</a>
+                        </div>
+                    </li>
+                {% endfor %}
+                </ul>
+            {% else %}
+                <p>ยังไม่มีข้อมูลลูกค้าที่ลงทะเบียน</p>
+            {% endif %}
+        </div>
+        {% endif %}
+
+    {% else %}
+        <div class="store-details">
+            <p>คุณยังไม่ได้ลงทะเบียนเป็นร้านค้า</p>
+            <a href="{% url 'store_signup' %}" class="btn btn-primary">ลงทะเบียนเป็นร้านค้า</a>
+        </div>
+    {% endif %}
+
+    <a href="{% url 'logout' %}" class="btn btn-secondary">ออกจากระบบ</a>
+</div>
+
+{% endblock %}

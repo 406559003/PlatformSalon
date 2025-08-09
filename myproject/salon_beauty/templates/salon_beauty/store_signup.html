@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สมัครสมาชิกสำหรับร้านค้า</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* สไตล์ CSS ของคุณ (ตามที่มี - ธีมสีอ่อน) */
+        body {
+            font-family: 'Kanit', sans-serif;
+            background-color: #fce4ec; /* สีชมพูอ่อน */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: white; /* พื้นหลังสีขาว */
+            padding: 2.5rem;
+            border-radius: 10px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+        }
+        h2 {
+            color: #e91e63; /* สีชมพูเข้ม */
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+        form p {
+            margin-bottom: 1rem;
+            text-align: left;
+        }
+        form label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333; /* สีเทาเข้ม */
+        }
+        form input[type="text"],
+        form input[type="email"],
+        form input[type="password"],
+        form textarea {
+            width: calc(100% - 20px);
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ddd; /* ขอบสีเทาอ่อน */
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-family: 'Kanit', sans-serif;
+            font-size: 1rem;
+            background-color: #fff; /* พื้นหลัง input สีขาว */
+            color: #333; /* สีตัวอักษร input สีเทาเข้ม */
+        }
+        form textarea {
+            resize: vertical; /* อนุญาตให้ปรับขนาดแนวตั้งได้ */
+        }
+        /* Style for error messages (ยังคงแสดง error messages หากมี) */
+        form ul.errorlist {
+            color: red; /* สีแดงสำหรับข้อความ Error */
+            list-style-type: none;
+            padding: 0;
+            margin-top: 0.5rem;
+            margin-bottom: 1rem;
+            text-align: left;
+        }
+        button {
+            background-color: #e91e63; /* สีชมพูเข้ม */
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-top: 1.5rem;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        button:hover {
+            background-color: #c2185b; /* สีชมพูเข้มขึ้นเมื่อ hover */
+            transform: translateY(-2px);
+        }
+        .link {
+            margin-top: 1.5rem;
+            font-size: 1rem;
+        }
+        .link a {
+            color: #e91e63; /* สีชมพูเข้มสำหรับลิงก์ */
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>สมัครสมาชิกสำหรับร้านค้า</h2>
+        <form method="post">
+            {% csrf_token %}
+            {# {{ form.as_p }} จะไม่แสดง Help Text แล้ว เนื่องจากเราตั้งค่า help_text='' ใน forms.py #}
+            {{ form.as_p }}
+            <button type="submit">สมัครสมาชิก</button>
+        </form>
+        <p class="link">มีบัญชีอยู่แล้ว? <a href="{% url 'login' %}">เข้าสู่ระบบที่นี่</a>.</p>
+        <p class="link"><a href="{% url 'home' %}">กลับหน้าแรก</a></p>
+    </div>
+</body>
+</html>

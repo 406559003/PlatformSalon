@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ร้านเสริมสวยของเรา</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* CSS เดิมยังคงอยู่เหมือนเดิม */
+        body {
+            font-family: 'Kanit', sans-serif;
+            margin: 0;
+            background-color: #fce4ec;
+            color: #333;
+            line-height: 1.6;
+        }
+        header {
+            background-color: #e91e63;
+            color: white;
+            padding: 1rem 0;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+        }
+        nav {
+            background-color: #c2185b;
+            padding: 0.7rem 0;
+            text-align: center;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 0.7rem 1.5rem;
+            display: inline-block;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            font-weight: 400;
+        }
+        nav a:hover {
+            background-color: #880e4f;
+            border-radius: 5px;
+            transform: translateY(-2px);
+        }
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://via.placeholder.com/1500x700/e91e63/ffffff?text=Beauty+Salon+Experience') no-repeat center center/cover;
+            color: white;
+            text-align: center;
+            padding: 8rem 1rem;
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
+            animation: fadeIn 1.5s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 0.8rem;
+            letter-spacing: 2px;
+        }
+        .hero p {
+            font-size: 1.8rem;
+            margin-bottom: 2.5rem;
+        }
+        .btn {
+            background-color: #ff80ab;
+            color: white;
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            display: inline-block;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+        .btn:hover {
+            background-color: #f48fb1;
+            transform: translateY(-3px);
+        }
+        .btn-secondary {
+            background-color: #4CAF50;
+            margin-left: 1rem;
+        }
+        .btn-secondary:hover {
+            background-color: #45a049;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+        }
+        .section-title {
+            text-align: center;
+            color: #e91e63;
+            margin-bottom: 3rem;
+            font-size: 2.8rem;
+            font-weight: 600;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: #ff80ab;
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+        .services-grid, .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+        .service-item, .team-member {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+            padding: 2rem;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+        }
+        .service-item:hover, .team-member:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .service-item img, .team-member img {
+            width: 100%;
+            max-width: 180px;
+            height: auto;
+            border-radius: 50%;
+            margin-bottom: 1.5rem;
+            object-fit: cover;
+            border: 5px solid #ff80ab;
+        }
+        .service-item img {
+            border-radius: 8px;
+            border: none;
+        }
+        .service-item h3 {
+            color: #c2185b;
+            margin-top: 0;
+            font-size: 1.8rem;
+        }
+        .service-item p {
+            font-size: 1.1rem;
+            color: #666;
+        }
+        .team-member h3 {
+            color: #c2185b;
+            margin-bottom: 0.8rem;
+            font-size: 1.8rem;
+        }
+        .team-member p {
+            color: #555;
+            font-style: italic;
+            font-size: 1.1rem;
+        }
+        footer {
+            background-color: #e91e63;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 5rem;
+            font-size: 0.9rem;
+        }
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+            transition: text-decoration 0.3s ease;
+        }
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Beauty Salon Business Management Platform</h1>
+    </header>
+    <nav>
+        <a href="{% url 'home' %}">หน้าแรก</a>
+        <a href="#services">บริการของเรา</a>
+        <a href="#team">ทีมงาน</a>
+        {% if user.is_authenticated %}
+            <a href="{% url 'user_dashboard' %}">แดชบอร์ด</a>
+            <a href="{% url 'logout' %}">ออกจากระบบ</a>
+        {% else %}
+            {# ลบบรรทัดนี้: <a href="{% url 'signup' %}">สมัครสมาชิก (ลูกค้า)</a> #}
+            {#<a href="{% url 'store_signup' %}">สมัครสมาชิก</a>  เปลี่ยนเป็น "สมัครสมาชิก" สำหรับร้านค้า #}
+            <a href="{% url 'login' %}">เข้าสู่ระบบ</a>
+        {% endif %}
+    </nav>
+
+    <section class="hero">
+        <h1>สัมผัสความงามที่แท้จริงของคุณ</h1>
+        <p>บริการเสริมสวยครบวงจรเพื่อความเปล่งประกายของคุณ</p>
+        <a href="{% url 'store_signup' %}" class="btn">เปิดร้านกับเรา</a> {# เปลี่ยนปุ่มนี้ให้ชี้ไปที่สมัครร้านค้า #}
+        {# ลบบรรทัดนี้: <a href="{% url 'store_signup' %}" class="btn btn-secondary">เปิดร้านกับเรา</a> #}
+    </section>
+
+    <div class="container">
+        <section id="services">
+            <h2 class="section-title">บริการของเรา</h2>
+            <div class="services-grid">
+                <div class="service-item">
+                    <img src="https://via.placeholder.com/250x180/ff80ab/ffffff?text=Hair+Care" alt="Hair Care">
+                    <h3>ทรงผม & การบำรุง</h3>
+                    <p>ตัด, ดัด, ยืด, ทำสี และทรีทเม้นต์บำรุงผม</p>
+                </div>
+                <div class="service-item">
+                    <img src="https://via.placeholder.com/250x180/ff80ab/ffffff?text=Nail+Service" alt="Nail Service">
+                    <h3>เล็บ & สปาเท้า</h3>
+                    <p>ดูแลเล็บมือเล็บเท้า สปา และเพ้นท์เล็บ</p>
+                </div>
+                <div class="service-item">
+                    <img src="https://via.placeholder.com/250x180/ff80ab/ffffff?text=Facial" alt="Facial">
+                    <h3>ดูแลผิวหน้า</h3>
+                    <p>ทรีทเม้นต์เฉพาะบุคคลเพื่อผิวสวยสุขภาพดี</p>
+                </div>
+                <div class="service-item">
+                    <img src="https://via.placeholder.com/250x180/ff80ab/ffffff?text=MakeUp" alt="MakeUp">
+                    <h3>แต่งหน้า & ทำผมออกงาน</h3>
+                    <p>สร้างสรรค์ลุคสวยสำหรับทุกโอกาสพิเศษ</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="team" style="margin-top: 4rem;">
+            <h2 class="section-title">ทีมงานของเรา</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <img src="https://via.placeholder.com/180/e91e63/ffffff?text=Stylist+A" alt="Stylist A">
+                    <h3>คุณฟ้าใส</h3>
+                    <p>ผู้เชี่ยวชาญด้านทรงผมและสีผม</p>
+                </div>
+                <div class="team-member">
+                    <img src="https://via.placeholder.com/180/e91e63/ffffff?text=Nail+Artist+B" alt="Nail Artist B">
+                    <h3>คุณน้ำหวาน</h3>
+                    <p>ศิลปินเพ้นท์เล็บและสปาเล็บ</p>
+                </div>
+                <div class="team-member">
+                    <img src="https://via.placeholder.com/180/e91e63/ffffff?text=Esthetician+C" alt="Esthetician C">
+                    <h3>คุณเมษา</h3>
+                    <p>นักบำรุงผิวหน้าและผู้เชี่ยวชาญด้านความงาม</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 ร้านเสริมสวย บิวตี้ฟูล & โค. สงวนลิขสิทธิ์.</p>
+        <div class="footer-links">
+            <a href="#privacy">นโยบายความเป็นส่วนตัว</a> |
+            <a href="#terms">ข้อกำหนดและเงื่อนไข</a>
+        </div>
+    </footer>
+</body>
+</html>

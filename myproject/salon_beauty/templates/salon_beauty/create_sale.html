@@ -1,0 +1,23 @@
+{% extends 'salon_beauty/base.html' %}
+
+{% block content %}
+<div class="container mx-auto p-4">
+    <h1 class="text-3xl font-bold mb-6">ทำรายการขาย</h1>
+    <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+        <h2 class="text-2xl font-semibold mb-4">ลูกค้า: {{ customer.customer_name }}</h2>
+        <form method="post">
+            {% csrf_token %}
+            <div class="mb-4">
+                <label for="service" class="block text-gray-700 font-bold mb-2">เลือกบริการ:</label>
+                <select name="service" id="service" class="form-input w-full p-2 border rounded">
+                    {% for service in services %}
+                        <option value="{{ service.id }}">{{ service.service_name }} (฿{{ service.price }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <button type="submit" class="bg-green-500 text-white py-2 px-4 rounded hover:bg-green-600">ยืนยันการทำรายการ</button>
+        </form>
+    </div>
+    <a href="{% url 'user_dashboard' %}" class="text-blue-500 hover:underline">กลับสู่แดชบอร์ด</a>
+</div>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends 'salon_beauty/base.html' %}
+
+{% block content %}
+<style>
+    .history-container {
+        max-width: 800px;
+        margin: 2rem auto;
+        padding: 2rem;
+        background-color: #ffffff;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    .history-header {
+        color: #e91e63;
+        border-bottom: 2px solid #e91e63;
+        padding-bottom: 0.5rem;
+        margin-bottom: 1.5rem;
+    }
+    .sale-item {
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        padding: 1rem;
+        margin-bottom: 1rem;
+        background-color: #f8f9fa;
+    }
+    .sale-item h4 {
+        color: #007bff;
+        margin-bottom: 0.5rem;
+    }
+    .sale-item p {
+        margin-bottom: 0.25rem;
+    }
+</style>
+
+<div class="history-container">
+    <h2 class="text-3xl font-bold mb-4 history-header">ประวัติการใช้บริการของ {{ customer.customer_name }}</h2>
+    
+    {% if sales %}
+        {% for sale in sales %}
+            <div class="sale-item">
+                <h4 class="text-xl font-semibold">รายการที่ {{ forloop.counter }}</h4>
+                <p><strong>วันที่:</strong> {{ sale.created_at|date:"d M Y, H:i" }}</p>
+                <p><strong>บริการ:</strong>
+                    {% for item in sale.saleitem_set.all %}
+                        {{ item.service.service_name }}
+                    {% endfor %}
+                </p>
+                <p><strong>ราคา:</strong> ฿{{ sale.total_price }}</p>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>ยังไม่มีประวัติการใช้บริการสำหรับลูกค้าคนนี้</p>
+    {% endif %}
+
+    <a href="{% url 'user_dashboard' %}" class="mt-4 inline-block text-blue-500 hover:underline">กลับสู่แดชบอร์ด</a>
+</div>
+{% endblock %}
